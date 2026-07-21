@@ -1,0 +1,11 @@
+{
+  "_comment": "Generation recipes for the SFX library — the sounds it SHOULD contain, function-first. When a plan needs a sound not in catalog.json, generate it from a recipe here (ElevenLabs sound-generation, see sound-effects skill), normalize to -20 LUFS, then register it in catalog.json. Keep recipes GENERIC so clips are reusable across videos.",
+  "recipes": [
+    { "id": "whoosh-soft", "category": "motion", "prompt": "soft clean whoosh transition, subtle, quick air movement, no music", "duration_s": 1.0, "tags": ["whoosh", "transition"] },
+    { "id": "whoosh-fast", "category": "motion", "prompt": "fast sharp whoosh, quick swipe, tight", "duration_s": 0.6, "tags": ["whoosh", "swipe"] },
+    { "id": "pop-reveal", "category": "emphasis", "prompt": "gentle UI pop, soft bubble reveal, short, clean", "duration_s": 0.5, "tags": ["pop", "reveal"] },
+    { "id": "impact-soft", "category": "emphasis", "prompt": "soft cinematic impact hit, felt not loud, deep but subtle", "duration_s": 0.6, "tags": ["impact", "hit"] },
+    { "id": "riser-short", "category": "tension", "prompt": "short clean riser swell building to a reveal, smooth", "duration_s": 1.6, "tags": ["riser", "swell", "build"] },
+    { "id": "ui-click", "category": "snap", "prompt": "crisp subtle UI click tap, clean interface sound", "duration_s": 0.5, "tags": ["click", "tap"] }
+  ]
+}

@@ -127,6 +127,55 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 - Cut 2-4 kHz on the music bed to clear the "intelligibility band" for voice
 - Always test on phone speakers — if voice disappears, boost 2-4 kHz more aggressively
 
+## SFX-on-Word: authoring a synced cue sheet
+
+The tables above are the *levels*; this is the *process*. SFX that land on the exact word/frame read as intentional; SFX sprinkled "near" a beat read as amateur. Author a declarative **`sfx-plan.json`** (the source of truth), sourced **library-first** from `sfx_library/`, mixed via the existing `audio_mixer` — with a hard **user-audit gate** before mixing. Ported from the `suggest-sfx` discipline; uses OpenMontage's own tools (no new mixer/generator).
+
+### Inputs (read every session)
+- **This section's level/timing tables** — the SFX taste contract (subtle, felt-not-heard, always under the voice; -18 to -12 dB; whoosh starts 10–20 ms early).
+- **A word-level transcript** (ms timings) — from `transcriber`/`speech-to-text`. Sync cues to the exact word (a pop on "boom", a click on "select").
+- **The visual beats** — the scene/shot timings (e.g. a `WebScreencast` click frame, a reveal). Convert a shot-local frame to master seconds: `at_s = shot_start_s + local_frame / fps`. Don't guess — the cue must land on the exact frame the thing happens.
+- **`sfx_library/catalog.json`** — the clips you reuse from and grow.
+
+### Workflow
+1. **Read** the tables + transcript + visual beats + catalog. Pull exact cue times.
+2. **Propose cues — function-first.** For each candidate beat ask what it needs: **motion** (whoosh) · **tension** (riser) · **emphasis** (impact/pop) · **snap** (click). Score key transitions, reveals, and tasteful click-sequences (a 3–4-click sequence = ONE gesture). Mark deniable texture `"optional": true`.
+3. **Layer the 2–3 biggest moments only** (build-and-drop): two events at the same/adjacent `at_s` that sum — `riser → impact` on a scripted reveal, `whoosh → pop` so a cut stands out.
+4. **Library-first sourcing.** For each distinct sound, reuse a `catalog.json` clip if one fits. For a genuine miss: add a generic recipe to `sfx_library/palette.json`, generate (ElevenLabs `sound-generation`, `duration_seconds` 0.5–30, see the `sound-effects` skill), normalize (`loudnorm=I=-20:TP=-1.5`), register in `catalog.json`. Name/tag GENERICALLY so the next video reuses it.
+5. **Author `sfx-plan.json`** (schema below), one event per cue, `at_s` on the master timeline.
+6. **USER-AUDIT GATE (hard).** Present the resolved cue sheet and get approval/notes BEFORE mixing — same gate as any asset stage.
+7. **Mix** via `audio_mixer` (below), audition, iterate on notes.
+
+### `sfx-plan.json` schema
+```jsonc
+{
+  "project": "my-video",
+  "fps": 30,
+  "cues": [
+    { "at_s": 4.20, "clip": "whoosh-soft", "gain_db": -14, "fade_in_s": 0.0, "fade_out_s": 0.10,
+      "reason": "cut from intro to dashboard", "word": "watch" },
+    { "at_s": 7.35, "clip": "ui-click",    "gain_db": -16, "reason": "cursor clicks Products", "word": "products" },
+    { "at_s": 9.10, "clip": "riser-short", "gain_db": -15, "reason": "build into the reveal (layer A)" },
+    { "at_s": 9.70, "clip": "impact-soft", "gain_db": -11, "reason": "the reveal lands (layer B)", "optional": false }
+  ]
+}
+```
+
+### Mapping to `audio_mixer` (no new tool)
+The mixer's `mix` operation already takes timed SFX tracks — translate each cue to a track and mix over the narration (+music) so ducking applies:
+```jsonc
+{ "operation": "mix", "normalize": true, "loudnorm_target": -14,   // -14 LUFS for YouTube/TikTok/IG
+  "ducking": { "enabled": true, "music_volume_during_speech": 0.15 },
+  "tracks": [
+    { "path": "narration.wav", "role": "speech", "volume": 1.0 },
+    { "path": "music.mp3",     "role": "music",  "volume": 0.20 },
+    // one per cue: role "sfx", start_seconds = at_s, volume = 10^(gain_db/20)
+    { "path": "sfx_library/clips/whoosh-soft.mp3", "role": "sfx", "start_seconds": 4.20, "volume": 0.200, "fade_out_seconds": 0.10 },
+    { "path": "sfx_library/clips/ui-click.mp3",    "role": "sfx", "start_seconds": 7.35, "volume": 0.158 }
+  ] }
+```
+**`gain_db` → `volume` (linear):** `volume = 10^(gain_db/20)` (e.g. -12 dB → 0.25, -14 → 0.20, -16 → 0.158). Because clips are pre-normalized to ~-20 LUFS, these gains are perceptually consistent across the library. QA: audition the mix and confirm every cue lands on its word and sits under the voice.
+
 ## Applying to OpenMontage
 
 When the **audio_mixer** tool is used in the compose stage:

@@ -59,3 +59,12 @@ The `edit_decisions` artifact should include:
 - [ ] Pacing matches the content energy and target platform
 - [ ] Speaker's face is never covered by overlays
 - [ ] All cuts are at word boundaries (not mid-word)
+
+### Machine verification (run on every cut render)
+
+The checklist above is the human read; back it with the **`cut_verifier`** tool (`analysis` capability) after each cut/render, before declaring it done:
+
+- **A/V drift gate (always):** ffprobe video-stream vs audio-stream duration — they must match within tolerance. Drift accumulates along the timeline and transcript-diff budgets mask it, so this equal-duration check is the definitive one. A fail means re-time to true CFR.
+- **Ghost/clip second pass (`run_asr: true`):** ASR the render and inspect it. Low-confidence tokens are "listen here" flags. Pass the kept-transcript as `intended_words` to diff render-vs-intended — **EXTRA words = ghost speech** (an untranscribed false start like "and it—" glued to a word tail that survived the cut — invisible to the raw transcript), **MISSING words = clipped**. Treat every finding as "listen here": explain it or fix it; don't ship a cut with unexplained lines.
+
+`cut_verifier` is registry-discoverable and needs only ffprobe for the A/V gate (the ASR pass reuses `transcriber`).

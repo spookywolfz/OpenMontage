@@ -32,7 +32,7 @@ That component + pattern is the capability this skill makes discoverable.
 - The behavior depends on timing you can't script (streaming LLM output, real network latency)
 - There's a visual quirk (a cursor effect, a plugin pop-up) that only appears in the live environment
 
-**For a browser demo** → `playwright-recording` skill, not this one.
+**For a browser demo** → synthetic: `synthetic-browser-screencast` skill (Remotion `WebScreencast` — the browser sibling of this skill). Real capture: `playwright-recording`. Neither is this (terminal) skill.
 **For a real desktop** → `screen_recorder` tool or Cap via `cap_recorder`.
 
 ## The component — `TerminalScene`
