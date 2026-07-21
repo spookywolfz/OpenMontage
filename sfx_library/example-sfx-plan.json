@@ -1,0 +1,10 @@
+{
+  "_comment": "Worked example of an sfx-plan.json (see skills/creative/sound-design.md > SFX-on-Word). Cues reference sfx_library clips by id; at_s is master-timeline seconds; gain_db -> volume via 10^(gain_db/20) when mapped to audio_mixer role:sfx tracks. Verified: mixing these over a bed lands each cue at its at_s with the right relative loudness (pop loudest at -11 dB, click/whoosh subtler).",
+  "project": "example",
+  "fps": 30,
+  "cues": [
+    { "at_s": 1.0, "clip": "whoosh-soft", "gain_db": -14, "fade_out_s": 0.10, "reason": "cut/transition between beats", "word": "watch" },
+    { "at_s": 3.0, "clip": "ui-click",    "gain_db": -16, "reason": "cursor clicks a nav item", "word": "products" },
+    { "at_s": 4.5, "clip": "pop-reveal",  "gain_db": -11, "reason": "the result reveals (emphasis)", "word": "one" }
+  ]
+}

@@ -14,6 +14,7 @@ import { EndTag, EndTagProps } from "./components/EndTag";
 import { HeroTitle } from "./components/HeroTitle";
 import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
+import { WebScreencast, WebScreencastProps } from "./components/WebScreencast";
 import { CollageBurst, CollageBurstProps } from "./CollageBurst";
 import { LyricOverlay, LyricOverlayProps } from "./LyricOverlay";
 
@@ -295,6 +296,38 @@ export const Root: React.FC = () => {
           lyrics: [],
           bottomY: 0.88,
         } as LyricOverlayProps}
+      />
+      <Composition
+        id="WebScreencast"
+        component={WebScreencast}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          pages: [
+            { img: "webscreencast-example/1-dashboard.png", url: "app.dotbot.ai/dashboard", tabTitle: "Dashboard | Dotbot", enterAt: 0 },
+            { img: "webscreencast-example/2-products.png", url: "app.dotbot.ai/products", tabTitle: "Products | Dotbot", enterAt: 105, transition: "cut" },
+            {
+              img: "webscreencast-example/3-filtered.png",
+              url: "app.dotbot.ai/products?q=holographic",
+              tabTitle: "Products | Dotbot",
+              enterAt: 200,
+              transition: "crossfade",
+              transitionFrames: 8,
+              zoom: { from: 1.0, to: 1.35, fx: 0.5, fy: 0.28, range: [205, 270] },
+            },
+          ],
+          cursor: [
+            { frame: 0, x: 0.55, y: 0.4 },
+            { frame: 90, x: 0.1, y: 0.27 },
+            { frame: 100, x: 0.1, y: 0.27 },
+            { frame: 150, x: 0.3, y: 0.17 },
+            { frame: 160, x: 0.3, y: 0.17 },
+            { frame: 210, x: 0.5, y: 0.28 },
+          ],
+          clicks: [100, 160],
+        } as WebScreencastProps}
       />
       <Composition
         id="EndTag"

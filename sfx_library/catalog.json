@@ -1,0 +1,41 @@
+{
+  "_comment": "Reusable SFX library manifest. Library-first: reuse a clip here before generating a new one. Clips are loudness-normalized to ~-20 LUFS so a plan's per-cue gain_db is perceptually meaningful. Add generated clips with generic names/tags so future videos reuse them. See skills/creative/sound-design.md > 'SFX-on-Word'.",
+  "clips": [
+    {
+      "id": "whoosh-soft",
+      "file": "clips/whoosh-soft.mp3",
+      "category": "motion",
+      "tags": ["whoosh", "transition", "swish", "air", "subtle"],
+      "duration_s": 1.0,
+      "loudness_lufs": -20.4,
+      "source": "generated",
+      "model": "elevenlabs/eleven_text_to_sound_v2",
+      "prompt": "soft clean whoosh transition, subtle, quick air movement, no music",
+      "used_in": []
+    },
+    {
+      "id": "pop-reveal",
+      "file": "clips/pop-reveal.mp3",
+      "category": "emphasis",
+      "tags": ["pop", "reveal", "bubble", "appear", "text"],
+      "duration_s": 0.48,
+      "loudness_lufs": -20.4,
+      "source": "generated",
+      "model": "elevenlabs/eleven_text_to_sound_v2",
+      "prompt": "gentle UI pop, soft bubble reveal, short, clean",
+      "used_in": []
+    },
+    {
+      "id": "ui-click",
+      "file": "clips/ui-click.mp3",
+      "category": "snap",
+      "tags": ["click", "tap", "ui", "button", "cursor"],
+      "duration_s": 0.48,
+      "loudness_lufs": -20.4,
+      "source": "generated",
+      "model": "elevenlabs/eleven_text_to_sound_v2",
+      "prompt": "crisp subtle UI click tap, clean interface sound",
+      "used_in": []
+    }
+  ]
+}
